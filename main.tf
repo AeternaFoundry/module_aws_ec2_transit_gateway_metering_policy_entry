@@ -14,5 +14,13 @@ resource "aws_ec2_transit_gateway_metering_policy_entry" "ec2_transit_gateway_me
   source_port_range                           = each.value.source_port_range
   source_transit_gateway_attachment_id        = each.value.source_transit_gateway_attachment_id
   source_transit_gateway_attachment_type      = each.value.source_transit_gateway_attachment_type
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
